@@ -1,0 +1,37 @@
+//give the ascending order of given array using quick sort.
+#include<iostream>
+using namespace std;
+int partitionstep(int arr[],int si,int ei){
+    int i = si-1,pivot = arr[ei];
+    for(int j = si;j < ei;j++){
+        if(arr[j] >= pivot){
+            i++;
+            swap(arr[i],arr[j]);
+        }
+    }
+    i++;
+    swap(arr[i],arr[ei]);
+    return i;
+}
+void quicksort(int arr[],int si,int ei){
+    //basecase
+    if(si >= ei){
+        return;
+    }
+    int pivotidx = partitionstep(arr,si,ei);
+    quicksort(arr,si,pivotidx-1);
+    quicksort(arr,pivotidx+1,ei);
+}
+void printarr(int arr[],int n){
+    for(int i = 0;i < n;i++){
+        cout<<arr[i]<<" ";
+    }
+    cout<<endl;
+}
+int main(){
+    int arr[] = {6,3,7,5,2,4};
+    int n = sizeof(arr)/sizeof(int);
+    quicksort(arr,0,n-1);
+    printarr(arr,n);
+    return 0;
+}
